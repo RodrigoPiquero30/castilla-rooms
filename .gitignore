@@ -1,0 +1,56 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# env
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# build
+dist/
+build/
+out/
+
+# prisma
+backend/generated/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+
+# cache
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# vite
+frontend/dist/
+frontend/.vite/
+
+# os
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ides
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# test
+coverage/
+.nyc_output/
