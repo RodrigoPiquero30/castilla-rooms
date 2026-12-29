@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  usuario       String @id
+  password_hash String
+
+  @@map("admins")
+}
+
+model Cliente {
+  id               String    @id @default(uuid())
+  email            String    @unique
+  password_hash    String
+  nombre           String
+  apellidos        String
+  dni              String    @unique
+  telefono         String
+  fecha_nacimiento DateTime
+  fecha_registro   DateTime  @default(now())
+  reservas         Reserva[]
+
+  @@map("clientes")
+}
+
+model Agencia {
+  id               String       @id @default(uuid())
+  email            String       @unique
+  password_hash    String
+  razon_social     String
+  cif              String       @unique
+  domicilio_social String
+  nombre_contacto  String
+  telefono         String
+  estado           String       @default("sin_verificar")
+  fecha_registro   DateTime     @default(now())
+  apartamentos     Apartamento[]
+
+  @@map("agencias")
+}
+
+model Apartamento {
+  id           String    @id @default(uuid())
+  nombre       String
+  municipio    String
+  provincia    String
+  descripcion  String
+  precio_noche Decimal   @db.Decimal(10, 2)
+  estrellas    Int       @default(0)
+  activo       Boolean   @default(true)
+  id_agencia   String
+  agencia      Agencia   @relation(fields: [id_agencia], references: [id])
+  reservas     Reserva[]
+
+  @@map("apartamentos")
+}
+
+model Reserva {
+  id               String       @id @default(uuid())
+  fecha_checkin    DateTime
+  fecha_checkout   DateTime
+  importe_total    Decimal      @db.Decimal(10, 2)
+  estado           String
+  fecha_reserva    DateTime     @default(now())
+  id_cliente       String
+  cliente          Cliente      @relation(fields: [id_cliente], references: [id])
+  id_apartamento   String
+  apartamento      Apartamento  @relation(fields: [id_apartamento], references: [id])
+  transaccion      Transaccion?
+
+  @@map("reservas")
+}
+
+model Transaccion {
+  id                String   @id
+  estado_pago       String
+  importe           Decimal  @db.Decimal(10, 2)
+  moneda            String
+  titular_tarjeta   String
+  ultimos4_digitos  String
+  timestamp         DateTime
+  id_reserva        String   @unique
+  reserva           Reserva  @relation(fields: [id_reserva], references: [id])
+
+  @@map("transacciones")
+}
